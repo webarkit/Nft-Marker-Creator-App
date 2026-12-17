@@ -60,9 +60,7 @@ Module.onRuntimeInitialized = async function () {
     params.push(...parsedArgs.params);
 
     for (const unknownOption of parsedArgs.unknownOptions) {
-      console.error(
-        `Warning: unknown option ${unknownOption}; forwarding it to the generator.`,
-      );
+      console.error(`Warning: unknown option ${unknownOption}; forwarding it to the generator.`);
     }
 
     if (parsedArgs.needsInputPrompt) {

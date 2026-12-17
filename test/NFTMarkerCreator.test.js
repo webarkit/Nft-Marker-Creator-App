@@ -73,13 +73,7 @@ afterAll(() => {
 });
 
 test("threaded and non-threaded runs produce identical marker files", async () => {
-  const baseResult = await runCli([
-    "-I",
-    relativeImagePath,
-    "-O",
-    relativeNonThreadOutput,
-    "-noConf",
-  ]);
+  const baseResult = await runCli(["-I", relativeImagePath, "-O", relativeNonThreadOutput, "-noConf"]);
 
   expect(baseResult.success).toBe(true);
   expect(baseResult.stdout).toContain("Create NFT Dataset complete...");
@@ -131,10 +125,7 @@ test("fails when image extension is invalid", async () => {
 });
 
 test("asks for confirmation without -noConf and continues on Y", async () => {
-  const result = await runCliWithStdin(
-    ["-I", relativeImagePath, "-O", relativeNonThreadOutput],
-    "y\n",
-  );
+  const result = await runCliWithStdin(["-I", relativeImagePath, "-O", relativeNonThreadOutput], "y\n");
   expect(result.code).toBe(0);
   expect(result.stdout + result.stderr).toContain("Do you want to continue?");
   expect(result.stdout).toContain("Create NFT Dataset complete...");
@@ -148,10 +139,7 @@ test("never prompts when -noConf is passed", async () => {
 });
 
 test("aborts with exit code 1 when the user answers n", async () => {
-  const result = await runCliWithStdin(
-    ["-I", relativeImagePath, "-O", relativeNonThreadOutput],
-    "n\n",
-  );
+  const result = await runCliWithStdin(["-I", relativeImagePath, "-O", relativeNonThreadOutput], "n\n");
   expect(result.code).toBe(1);
   expect(result.stdout).not.toContain("Create NFT Dataset complete...");
 });

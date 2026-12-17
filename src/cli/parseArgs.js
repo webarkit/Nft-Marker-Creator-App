@@ -13,13 +13,7 @@ const KNOWN_FORWARD_FLAG_PREFIXES = [
   "-max_dpi",
   "-min_dpi",
 ];
-const KNOWN_FORWARD_FLAGS = new Set([
-  "-background",
-  "-nofset",
-  "-fset",
-  "-nofset3",
-  "-fset3",
-]);
+const KNOWN_FORWARD_FLAGS = new Set(["-background", "-nofset", "-fset", "-nofset3", "-fset3"]);
 
 function isKnownForwardedOption(arg) {
   if (KNOWN_FORWARD_FLAGS.has(arg)) {
