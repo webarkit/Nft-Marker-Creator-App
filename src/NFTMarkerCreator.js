@@ -59,6 +59,10 @@ Module.onRuntimeInitialized = async function () {
     params.length = 0;
     params.push(...parsedArgs.params);
 
+    for (const unknownOption of parsedArgs.unknownOptions) {
+      console.error(`Warning: unknown option ${unknownOption}; forwarding it to the generator.`);
+    }
+
     if (parsedArgs.needsInputPrompt) {
       const response = await prompt({
         type: "input",
@@ -161,7 +165,7 @@ Module.onRuntimeInitialized = async function () {
       confidence.e,
     );
 
-    if (noConf) {
+    if (!noConf) {
       await askToContinue();
     }
 
