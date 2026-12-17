@@ -155,3 +155,10 @@ test("aborts with exit code 1 when the user answers n", async () => {
   expect(result.code).toBe(1);
   expect(result.stdout).not.toContain("Create NFT Dataset complete...");
 });
+
+test("warns on stderr about unknown options and still forwards them", async () => {
+  const result = await runCli(["-I", relativeMissingPath, "-bogus"]);
+  expect(result.stderr).toContain("unknown option");
+  expect(result.stderr).toContain("-bogus");
+  expect(result.stdout).toContain("Not possible to read image");
+});
