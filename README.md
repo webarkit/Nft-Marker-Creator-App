@@ -85,25 +85,25 @@ node NFTMarkerCreator.js -i pinball.jpg --threaded 4
 
 Example: `node NFTMarkerCreator.js -i image.png -level=4 -min_thresh=8`
 
-| Flag                       | Description                                             | Default        |
-| -------------------------- | ------------------------------------------------------- | -------------- |
-| `-zft`                     | Create only the `.zft` file                             | —              |
-| `-noConf`                  | Skip the confidence confirmation prompt (asked by default) | Ask           |
-| `-Demo`                    | Generate the demo configuration alongside the marker    | —              |
-| `-level=n`                 | Feature density preset from 0 (few) to 4 (many)         | `2`            |
-| `-sd_thresh=<value>`       | Override standard deviation threshold                   | Auto           |
-| `-max_thresh=<value>`      | Override maximum feature threshold                      | Auto           |
-| `-min_thresh=<value>`      | Override minimum feature threshold                      | Auto           |
-| `-leveli=n`                | Initial feature density preset from 0 to 3              | `1`            |
-| `-feature_density=<value>` | Manual feature density multiplier                       | Auto           |
-| `-dpi=f`                   | Force a DPI value instead of the embedded JPEG DPI      | Image metadata |
-| `-max_dpi=<value>`         | Cap the maximum DPI processed for multi-scale markers   | Auto           |
-| `-min_dpi=<value>`         | Floor the minimum DPI processed for multi-scale markers | Auto           |
-| `-background`              | Run detached in the background (macOS/Linux only)       | —              |
-| `--help`, `-h`, `-?`       | Print CLI usage information                             | —              |
-| `--threaded <n>`           | Run feature extraction using `n` threads                | `1`            |
-| `-nofset` / `-fset`        | Disable or force generation of the `.fset` file         | Enabled        |
-| `-nofset3` / `-fset3`      | Disable or force generation of the `.fset3` file        | Enabled        |
+| Flag                       | Description                                                | Default        |
+| -------------------------- | ---------------------------------------------------------- | -------------- |
+| `-zft`                     | Create only the `.zft` file                                | —              |
+| `-noConf`                  | Skip the confidence confirmation prompt (asked by default) | Ask            |
+| `-Demo`                    | Generate the demo configuration alongside the marker       | —              |
+| `-level=n`                 | Feature density preset from 0 (few) to 4 (many)            | `2`            |
+| `-sd_thresh=<value>`       | Override standard deviation threshold                      | Auto           |
+| `-max_thresh=<value>`      | Override maximum feature threshold                         | Auto           |
+| `-min_thresh=<value>`      | Override minimum feature threshold                         | Auto           |
+| `-leveli=n`                | Initial feature density preset from 0 to 3                 | `1`            |
+| `-feature_density=<value>` | Manual feature density multiplier                          | Auto           |
+| `-dpi=f`                   | Force a DPI value instead of the embedded JPEG DPI         | Image metadata |
+| `-max_dpi=<value>`         | Cap the maximum DPI processed for multi-scale markers      | Auto           |
+| `-min_dpi=<value>`         | Floor the minimum DPI processed for multi-scale markers    | Auto           |
+| `-background`              | Run detached in the background (macOS/Linux only)          | —              |
+| `--help`, `-h`, `-?`       | Print CLI usage information                                | —              |
+| `--threaded <n>`           | Run feature extraction using `n` threads                   | `1`            |
+| `-nofset` / `-fset`        | Disable or force generation of the `.fset` file            | Enabled        |
+| `-nofset3` / `-fset3`      | Disable or force generation of the `.fset3` file           | Enabled        |
 
 ### Demo 🧪 (optional)
 
