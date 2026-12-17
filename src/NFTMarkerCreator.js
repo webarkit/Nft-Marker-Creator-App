@@ -161,7 +161,7 @@ Module.onRuntimeInitialized = async function () {
       confidence.e,
     );
 
-    if (noConf) {
+    if (!noConf) {
       await askToContinue();
     }
 

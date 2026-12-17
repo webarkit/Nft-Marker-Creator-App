@@ -88,7 +88,7 @@ Example: `node NFTMarkerCreator.js -i image.png -level=4 -min_thresh=8`
 | Flag                       | Description                                             | Default        |
 | -------------------------- | ------------------------------------------------------- | -------------- |
 | `-zft`                     | Create only the `.zft` file                             | —              |
-| `-noConf`                  | Skip the confidence confirmation prompt                 | —              |
+| `-noConf`                  | Skip the confidence confirmation prompt (asked by default) | Ask           |
 | `-Demo`                    | Generate the demo configuration alongside the marker    | —              |
 | `-level=n`                 | Feature density preset from 0 (few) to 4 (many)         | `2`            |
 | `-sd_thresh=<value>`       | Override standard deviation threshold                   | Auto           |
