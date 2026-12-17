@@ -1,5 +1,36 @@
 const DEFAULT_THREAD_COUNT = 1;
 
+// Flags documented in the README that are forwarded verbatim to the generator
+// in paramStr. They are recognized CLI options, not unknown ones.
+const KNOWN_FORWARD_FLAG_PREFIXES = [
+  "-level",
+  "-leveli",
+  "-sd_thresh",
+  "-max_thresh",
+  "-min_thresh",
+  "-feature_density",
+  "-dpi",
+  "-max_dpi",
+  "-min_dpi",
+];
+const KNOWN_FORWARD_FLAGS = new Set([
+  "-background",
+  "-nofset",
+  "-fset",
+  "-nofset3",
+  "-fset3",
+]);
+
+function isKnownForwardedOption(arg) {
+  if (KNOWN_FORWARD_FLAGS.has(arg)) {
+    return true;
+  }
+  if (!arg.includes("=")) {
+    return false;
+  }
+  return KNOWN_FORWARD_FLAG_PREFIXES.some((prefix) => arg.startsWith(prefix));
+}
+
 function parseCliArguments(argv) {
   if (!Array.isArray(argv)) {
     throw new TypeError("argv must be an array");
@@ -60,7 +91,7 @@ function parseCliArguments(argv) {
       }
     } else {
       result.params.push(arg);
-      if (arg.startsWith("-")) {
+      if (arg.startsWith("-") && !isKnownForwardedOption(arg)) {
         result.unknownOptions.push(arg);
       }
     }

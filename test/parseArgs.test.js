@@ -96,4 +96,31 @@ describe("parseCliArguments", () => {
     expect(result.unknownOptions).toEqual(["-bogus", "-AnotherOne"]);
     expect(result.params).toEqual(["-bogus", "img.jpg", "-AnotherOne"]);
   });
+
+  test("does not flag documented generator options as unknown", () => {
+    const result = parseCliArguments([
+      "node",
+      "app.js",
+      "-I",
+      "img.jpg",
+      "-level=4",
+      "-min_thresh=8",
+      "-sd_thresh=0.9",
+      "-max_thresh=0.9",
+      "-leveli=1",
+      "-feature_density=1.2",
+      "-dpi=300",
+      "-max_dpi=400",
+      "-min_dpi=72",
+      "-background",
+      "-nofset",
+      "-fset",
+      "-nofset3",
+      "-fset3",
+    ]);
+    expect(result.unknownOptions).toEqual([]);
+    expect(result.params).toContain("-level=4");
+    expect(result.params).toContain("-min_thresh=8");
+    expect(result.params).toContain("-background");
+  });
 });
