@@ -18,6 +18,7 @@ function parseCliArguments(argv) {
     isZFT: false,
     threadCount: DEFAULT_THREAD_COUNT,
     threadedRequested: false,
+    unknownOptions: [],
   };
 
   for (let index = 2; index < argv.length; index++) {
@@ -30,7 +31,7 @@ function parseCliArguments(argv) {
         result.inputPath = nextValue;
         index += 1;
       }
-    } else if (arg === "-NoConf") {
+    } else if (arg.toLowerCase() === "-noconf") {
       result.noConf = true;
     } else if (arg === "-Demo") {
       result.withDemo = true;
@@ -59,6 +60,9 @@ function parseCliArguments(argv) {
       }
     } else {
       result.params.push(arg);
+      if (arg.startsWith("-")) {
+        result.unknownOptions.push(arg);
+      }
     }
   }
 

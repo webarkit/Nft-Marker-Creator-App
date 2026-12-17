@@ -57,6 +57,7 @@ describe("parseCliArguments", () => {
     expect(result.threadedRequested).toBe(true);
     expect(result.threadCount).toBe(DEFAULT_THREAD_COUNT);
     expect(result.params).toEqual(["--threaded"]);
+    expect(result.unknownOptions).toEqual([]);
   });
 
   test("parses explicit thread count", () => {
@@ -67,6 +68,7 @@ describe("parseCliArguments", () => {
     expect(result.threadedRequested).toBe(true);
     expect(result.threadCount).toBe(8);
     expect(result.params).toEqual(["--threaded", "8"]);
+    expect(result.unknownOptions).toEqual([]);
   });
 
   test("ignores non-numeric thread count value but preserves parameter", () => {
@@ -77,5 +79,21 @@ describe("parseCliArguments", () => {
     expect(result.threadedRequested).toBe(true);
     expect(result.threadCount).toBe(DEFAULT_THREAD_COUNT);
     expect(result.params).toEqual(["--threaded", "abc", "--foo"]);
+  });
+
+  test.each(["-noConf", "-NoConf", "-noconf", "-NOCONF"])(
+    "parses %s case-insensitively and keeps it out of params",
+    (flag) => {
+      const result = parseCliArguments(["node", "app.js", "-I", "img.jpg", flag]);
+      expect(result.noConf).toBe(true);
+      expect(result.inputPath).toBe("img.jpg");
+      expect(result.params).toEqual([]);
+    },
+  );
+
+  test("collects unknown dash options without dropping them from params", () => {
+    const result = parseCliArguments(["node", "app.js", "-bogus", "img.jpg", "-AnotherOne"]);
+    expect(result.unknownOptions).toEqual(["-bogus", "-AnotherOne"]);
+    expect(result.params).toEqual(["-bogus", "img.jpg", "-AnotherOne"]);
   });
 });
